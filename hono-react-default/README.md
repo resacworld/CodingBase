@@ -1,6 +1,6 @@
-# express-react-default
+# hono-react-default
 
-Base Express 5 + React 19 + Vite, avec une page SSR et une page SPA.
+Base Hono 4 + React 19 + Vite, avec une page SSR et une page SPA.
 
 ```
 server.ts                 Lance le serveur selon la config 
@@ -14,7 +14,7 @@ src/                      ====> BACKEND
     todoEndpoint.ts       -> API JSON  -> /api/todos
     pageEndpoint.ts       -> Pages HTML -> /ssr, /spa/*
   middlewares/            ==> Définis/créer les middlewares backend
-  render.ts               -> Vite (dev) / dist (prod) + rendu SSR streamé
+  render.ts               -> Vite (dev, devant Hono) / dist (prod) + rendu SSR streamé
 client/                   ====> FRONTEND
   entry-server.tsx        -> AppState + rendu serveur
   entry-client.tsx        -> Hydrate si window.__STATE__, sinon rend la SPA
@@ -53,14 +53,14 @@ npm run build && npm run start_prod
 `Dockerfile` : build multi-stage, au démarrage `prisma migrate deploy` puis `node server.ts`. La base SQLite est dans le volume `/data`.
 
 ```
-docker build -t express-react-default .
-docker run -p 3000:3000 -v app-data:/data express-react-default
+docker build -t hono-react-default .
+docker run -p 3000:3000 -v app-data:/data hono-react-default
 ```
 
-Le workflow `.github/workflows/express-react-default.yml` (à la racine du repo) construit l'image et la publie sur `ghcr.io/<owner>/express-react-default` (tags `latest` et `sha-xxxx`) à chaque push sur `main` qui touche ce dossier, puis déclenche le redéploiement sur Coolify.
+Le workflow `.github/workflows/hono-react-default.yml` (à la racine du repo) construit l'image et la publie sur `ghcr.io/<owner>/hono-react-default` (tags `latest` et `sha-xxxx`) à chaque push sur `main` qui touche ce dossier, puis déclenche le redéploiement sur Coolify.
 
 Setup Coolify (une fois) :
-1. Nouvelle ressource **Docker Image** : `ghcr.io/<owner>/express-react-default:latest`, port `3000`.
+1. Nouvelle ressource **Docker Image** : `ghcr.io/<owner>/hono-react-default:latest`, port `3000`.
 2. Image GHCR privée : ajouter les identifiants du registre sur le serveur (`docker login ghcr.io` avec un PAT `read:packages`), ou rendre le package public.
 3. **Persistent Storage** : monter un volume sur `/data` (sinon la base SQLite est perdue à chaque déploiement).
 4. Secrets GitHub du repo : `COOLIFY_WEBHOOK` (URL du Deploy Webhook de la ressource) et `COOLIFY_TOKEN` (API token avec la permission deploy).

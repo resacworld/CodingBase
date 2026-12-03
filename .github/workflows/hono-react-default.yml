@@ -1,11 +1,11 @@
-name: express-react-default
+name: hono-react-default
 
 on:
   push:
     branches: [main]
-    paths: [express-react-default/**, .github/workflows/express-react-default.yml]
+    paths: [hono-react-default/**, .github/workflows/hono-react-default.yml]
   pull_request:
-    paths: [express-react-default/**, .github/workflows/express-react-default.yml]
+    paths: [hono-react-default/**, .github/workflows/hono-react-default.yml]
   workflow_dispatch:
 
 jobs:
@@ -13,14 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: express-react-default
+        working-directory: hono-react-default
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: express-react-default/package-lock.json
+          cache-dependency-path: hono-react-default/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run lint
 
@@ -46,14 +46,14 @@ jobs:
       - uses: docker/metadata-action@v5
         id: meta
         with:
-          images: ghcr.io/resacworld/express-react-default
+          images: ghcr.io/resacworld/hono-react-default
           tags: |
             type=raw,value=latest
             type=sha
 
       - uses: docker/build-push-action@v6
         with:
-          context: express-react-default
+          context: hono-react-default
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { renderToPipeableStream, type RenderToPipeableStreamOptions } from 'react-dom/server'
+import { renderToReadableStream, type RenderToReadableStreamOptions } from 'react-dom/server'
 import type { Todo } from '../src/models/todo.ts'
 import { SsrPage } from './pages/SsrPage.tsx'
 
@@ -13,8 +13,8 @@ export function Page({ state }: { state: AppState }) {
   }
 }
 
-export function render(state: AppState, options: RenderToPipeableStreamOptions) {
-  return renderToPipeableStream(
+export function render(state: AppState, options: RenderToReadableStreamOptions) {
+  return renderToReadableStream(
     <StrictMode>
       <Page state={state} />
     </StrictMode>,
